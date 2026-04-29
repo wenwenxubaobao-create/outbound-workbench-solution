@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>外呼作业支持台方案展示</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#overview" aria-label="回到首页">
+        <span class="brand-mark"></span>
+        <span>外呼作业支持台</span>
+      </a>
+      <nav class="site-nav" aria-label="页面导航">
+        <a href="#overview">定位</a>
+        <a href="#logic">业务逻辑</a>
+        <a href="#interface">高保真界面</a>
+        <a href="#details">模块说明</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero section" id="overview">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">Outbound Workspace Proposal</p>
+          <h1>外呼作业支持台</h1>
+          <p class="hero-lead">
+            在一次候选人外呼中，集中提供资料、上下文、话术和实时答疑，并完成结果记录与录音质检留痕。
+          </p>
+          <div class="hero-actions" aria-label="方案关键能力">
+            <span>信息准备</span>
+            <span>沟通辅助</span>
+            <span>结果操作</span>
+            <span>质检留痕</span>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal" aria-label="方案概览图">
+          <div class="poster-frame">
+            <div class="poster-strip">
+              <span>Candidate</span>
+              <span>Context</span>
+              <span>Decision</span>
+              <span>Review</span>
+            </div>
+            <div class="poster-main">
+              <div>
+                <p class="poster-kicker">页面目标</p>
+                <strong>让外呼人员打电话前知道该看什么，电话中知道怎么回答，电话后知道怎么提交。</strong>
+              </div>
+              <div class="poster-meter">
+                <span style="--h: 74%"></span>
+                <span style="--h: 52%"></span>
+                <span style="--h: 88%"></span>
+                <span style="--h: 64%"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section thesis reveal">
+        <div class="section-label">Design Thesis</div>
+        <div class="thesis-grid">
+          <article>
+            <span class="number">01</span>
+            <h2>从“信息堆叠”转为“作业支持”</h2>
+            <p>页面不是展示所有资料，而是围绕外呼动作组织资料：外呼前看信息，外呼中查话术，外呼后提交结果。</p>
+          </article>
+          <article>
+            <span class="number">02</span>
+            <h2>结果操作必须结构化</h2>
+            <p>通过、不通过、未接、待定都不只是按钮，而是会沉淀原因、备注、跟进时间或流转信息。</p>
+          </article>
+          <article>
+            <span class="number">03</span>
+            <h2>录音是质检材料，不是决策中心</h2>
+            <p>录音上传服务于监督复查外呼人员沟通质量，绑定本次外呼记录，而不是替代候选人判断。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section workflow reveal" id="logic">
+        <div class="section-heading">
+          <p class="eyebrow">Business Logic</p>
+          <h2>一次外呼的完整路径</h2>
+          <p>让页面结构和业务动作一一对应，避免用户不知道下一步该做什么。</p>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <span>1</span>
+            <h3>选中候选人</h3>
+            <p>从任务列表进入，顶部同步当前状态、岗位、最近沟通时间。</p>
+          </div>
+          <div class="timeline-item">
+            <span>2</span>
+            <h3>读取作业资料</h3>
+            <p>简历、岗位、SSC 聊天、历史外呼、AI 总结话术集中在主区。</p>
+          </div>
+          <div class="timeline-item">
+            <span>3</span>
+            <h3>线下电话沟通</h3>
+            <p>右侧助手用于回答临时问题，例如薪资、公积金、岗位稳定性。</p>
+          </div>
+          <div class="timeline-item">
+            <span>4</span>
+            <h3>提交沟通结果</h3>
+            <p>通过、不通过、未接、待定触发不同结构化表单和状态更新。</p>
+          </div>
+          <div class="timeline-item">
+            <span>5</span>
+            <h3>上传录音留痕</h3>
+            <p>录音与本次候选人外呼记录绑定，用于后续质检复查。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section interface-section reveal" id="interface">
+        <div class="section-heading compact">
+          <p class="eyebrow">High Fidelity UI</p>
+          <h2>候选人外呼作业台</h2>
+          <p>左侧任务队列独立贯穿全高，右侧工作区顶部完成状态、结果和录音操作；中间集中展示作业资料，右侧提供可收起沟通助手。</p>
+        </div>
+
+        <div class="workspace-shell" aria-label="高保真工作台界面展示">
+          <div class="workspace-layout">
+            <aside class="queue-panel">
+              <div class="panel-title">
+                <span>候选人任务</span>
+                <strong>12</strong>
+              </div>
+              <div class="status-filter" aria-label="按状态筛选候选人">
+                <button class="active" type="button" data-status-filter="all">全部</button>
+                <button type="button" data-status-filter="待沟通">待沟通</button>
+                <button type="button" data-status-filter="未接">未接</button>
+                <button type="button" data-status-filter="待定">待定</button>
+                <button type="button" data-status-filter="通过">通过</button>
+              </div>
+              <button class="queue-card active" type="button" data-status="待沟通">
+                <span class="queue-main"><strong>张铭远</strong><b>92%</b></span>
+                <span class="queue-status"><em class="dot yellow"></em>待沟通</span>
+                <span class="queue-meta">G20260421058 · Java 后端开发 · 北京</span>
+              </button>
+              <button class="queue-card" type="button" data-status="待定">
+                <span class="queue-main"><strong>李思思</strong><b>86%</b></span>
+                <span class="queue-status"><em class="dot orange"></em>待定：薪资</span>
+                <span class="queue-meta">G20260421057 · 智能座舱系统工程师 · 上海</span>
+              </button>
+              <button class="queue-card" type="button" data-status="未接">
+                <span class="queue-main"><strong>周一航</strong><b>88%</b></span>
+                <span class="queue-status"><em class="dot gray"></em>未接</span>
+                <span class="queue-meta">G20260421059 · 前端开发 · 杭州</span>
+              </button>
+              <button class="queue-card" type="button" data-status="通过">
+                <span class="queue-main"><strong>陈雅琳</strong><b>90%</b></span>
+                <span class="queue-status"><em class="dot green"></em>已通过</span>
+                <span class="queue-meta">G20260421060 · 测试开发 · 深圳</span>
+              </button>
+            </aside>
+
+            <div class="workspace-main">
+              <div class="workspace-top">
+                <div class="candidate-title">
+                  <span class="avatar">张</span>
+                  <div>
+                    <div class="identity-line">
+                      <h3>张铭远</h3>
+                      <span class="phone-highlight">138 1234 7788</span>
+                    </div>
+                    <div class="candidate-meta">
+                      <span class="status waiting">待沟通</span>
+                      <span>Java 后端开发 · 北京</span>
+                      <span>G20260421058</span>
+                      <span>最近沟通 2026-04-28 10:30</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="top-ops">
+                  <div class="top-action-row">
+                    <button class="approve" type="button" data-result-action="approve">通过</button>
+                    <button class="reject" type="button" data-result-action="reject">不通过</button>
+                    <button class="missed" type="button" data-result-action="missed">未接</button>
+                    <button class="pending" type="button" data-result-action="pending">待定</button>
+                    <button class="record-entry" type="button" data-records-open>
+                      <span>通话录音</span>
+                      <b>2</b>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="workspace-grid">
+                <section class="work-panel">
+              <div class="info-layout">
+                <article class="info-block">
+                  <div class="block-head">
+                    <h4>候选人简历</h4>
+                    <button class="detail-open" type="button" data-detail="resume">放大查看</button>
+                  </div>
+                  <div class="skill-row">
+                    <span>Spring Cloud</span>
+                    <span>K8s</span>
+                    <span>Redis</span>
+                    <span>分布式事务</span>
+                    <span>稳定性治理</span>
+                  </div>
+                  <p>5 年后端经验，阿里巴巴 2 年、字节跳动 3 年，主导过中台服务拆分、Redis 缓存治理和核心链路稳定性改造。</p>
+                  <ul class="signal-list">
+                    <li>技术匹配高</li>
+                    <li>架构深度待确认</li>
+                    <li>关注福利结构与一面节奏</li>
+                  </ul>
+                </article>
+
+                <article class="info-block">
+                  <div class="block-head">
+                    <h4>工单/岗位</h4>
+                    <button class="detail-open" type="button" data-detail="job">放大查看</button>
+                  </div>
+                  <dl class="job-facts">
+                    <div><dt>薪资</dt><dd>30-50K · 14 薪</dd></div>
+                    <div><dt>部门</dt><dd>技术中心 · 系统架构组</dd></div>
+                    <div><dt>亮点</dt><dd>中台建设 / 稳定性优化</dd></div>
+                    <div><dt>要求</dt><dd>高并发服务治理、K8s 运维经验、分布式事务落地</dd></div>
+                    <div><dt>流转</dt><dd>意向确认后进入 SSC 自动调配</dd></div>
+                  </dl>
+                </article>
+              </div>
+
+              <div class="context-board">
+                <div class="tabs" role="tablist" aria-label="资料切换">
+                  <button class="tab active" type="button" data-tab="script">参考话术</button>
+                  <button class="tab" type="button" data-tab="ssc">SSC 聊天</button>
+                  <button class="tab" type="button" data-tab="history">历史外呼</button>
+                </div>
+                <div class="tab-panel active" data-panel="script">
+                  <div class="script-focus">
+                    <span>本次沟通重点</span>
+                    <div>
+                      <strong>确认薪资关注点</strong>
+                      <strong>判断架构深度</strong>
+                      <strong>推进面试时间</strong>
+                    </div>
+                  </div>
+                  <div class="script-grid">
+                    <div>
+                      <span>开场确认</span>
+                      <p>“我先快速确认一下，您现在看机会的节奏是比较主动，还是先了解合适机会为主？”</p>
+                    </div>
+                    <div>
+                      <span>技术切入</span>
+                      <p>“您之前做过 K8s 和分布式事务，方便挑一个最能代表架构深度的项目讲讲吗？”</p>
+                    </div>
+                    <div>
+                      <span>福利回答</span>
+                      <p>“技术中心按 12% 全额缴纳公积金，薪资结构是 14 薪加绩效奖金。”</p>
+                    </div>
+                    <div>
+                      <span>推进面试</span>
+                      <p>“您的经验和岗位匹配度比较高，我帮您先锁两个面试时间，今天 19:00 或明天 10:30 哪个方便？”</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="tab-panel" data-panel="ssc">
+                  <div class="chat-transcript">
+                    <p><strong>候选人：</strong>我比较关心岗位是不是偏维护，后面有没有架构设计空间？</p>
+                    <p><strong>SSC：</strong>岗位负责核心交易链路和中台基础设施，也会参与服务拆分和平台化设计。</p>
+                    <p><strong>候选人：</strong>福利这块公积金比例是多少？我现在比较关注整体收入稳定性。</p>
+                    <p><strong>SSC：</strong>技术中心按 12% 全额缴纳公积金，薪资结构是 14 薪加绩效奖金，后续 HR 会同步确认细节。</p>
+                    <p><strong>候选人：</strong>如果技术团队确实有架构设计空间，可以约时间进一步聊。</p>
+                  </div>
+                </div>
+                <div class="tab-panel" data-panel="history">
+                  <div class="history-list">
+                    <p><strong>2026-04-28 10:45：</strong>WB-111 张三记录候选人意愿较强，待确认公积金比例与一面时间。</p>
+                    <p><strong>2026-04-28 10:20：</strong>候选人回电，重点追问岗位是否偏维护、是否有架构设计空间。</p>
+                    <p><strong>2026-04-28 09:15：</strong>首次拨打未接，已标记复拨节点。</p>
+                  </div>
+                </div>
+              </div>
+
+                </section>
+
+                <aside class="assistant-panel" data-assistant-panel>
+                  <button class="assistant-rail" type="button" data-assistant-expand aria-label="展开小佰沟通助手">小佰助手</button>
+                  <div class="assistant-content">
+                    <div class="assistant-head">
+                      <span class="assistant-dot"></span>
+                      <div>
+                        <h4>小佰沟通助手</h4>
+                        <p>基于简历、岗位和历史上下文回答临时问题</p>
+                      </div>
+                      <button class="assistant-collapse" type="button" data-assistant-collapse aria-label="收起小佰沟通助手">收起</button>
+                    </div>
+                    <div class="assistant-flow">
+                      <div class="ai-bubble">候选人问“是不是偏维护”，建议先回应岗位范围，再补充架构设计空间。</div>
+                      <div class="user-bubble">公积金比例怎么说？</div>
+                      <div class="ai-bubble">
+                        技术中心按 12% 全额缴纳公积金。若候选人关注综合收入，可同步说明 14 薪和绩效奖金结构。
+                      </div>
+                    </div>
+                    <div class="quick-prompts">
+                      <button type="button">薪资追问</button>
+                      <button type="button">岗位解释</button>
+                      <button type="button">邀约面试</button>
+                    </div>
+                    <div class="assistant-input">
+                      <span>输入候选人的问题...</span>
+                      <button type="button">发送</button>
+                    </div>
+                  </div>
+                </aside>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="record-drawer" id="recordDrawer" aria-hidden="true">
+          <div class="record-backdrop" data-records-close></div>
+          <aside class="record-sheet" role="dialog" aria-modal="true" aria-labelledby="recordTitle">
+            <header class="record-sheet-head">
+              <div>
+                <p class="eyebrow">Quality Review</p>
+                <h3 id="recordTitle">通话录音记录</h3>
+                <span>录音绑定当前候选人与本次外呼任务，便于后续回听和记录核对。</span>
+              </div>
+              <button class="record-close" type="button" data-records-close aria-label="关闭录音记录">×</button>
+            </header>
+            <button class="record-upload-cta" type="button">上传新录音</button>
+            <div class="record-stack">
+              <article class="record-item-row">
+                <div>
+                  <strong>通话录音_20260428_1030.mp3</strong>
+                  <p>上传人：WB-111 张三 ｜ 上传时间：2026-04-28 10:38</p>
+                </div>
+                <span>00:46</span>
+                <em>已评分 92</em>
+                <div class="record-player" data-duration="46" aria-label="播放通话录音 20260428 10:30">
+                  <button class="record-play" type="button" aria-label="播放录音">▶</button>
+                  <span class="record-time">0:00 / 0:46</span>
+                  <div class="record-track"><div class="record-progress"></div></div>
+                </div>
+              </article>
+              <article class="record-item-row">
+                <div>
+                  <strong>通话录音_20260428_0915.mp3</strong>
+                  <p>上传人：WB-111 张三 ｜ 上传时间：2026-04-28 09:21</p>
+                </div>
+                <span>00:28</span>
+                <em class="muted-score">复拨未接</em>
+                <div class="record-player" data-duration="28" aria-label="播放通话录音 20260428 09:15">
+                  <button class="record-play" type="button" aria-label="播放录音">▶</button>
+                  <span class="record-time">0:00 / 0:28</span>
+                  <div class="record-track"><div class="record-progress"></div></div>
+                </div>
+              </article>
+            </div>
+          </aside>
+        </div>
+
+        <div class="action-modal" id="rejectModal" aria-hidden="true">
+          <div class="action-dialog" role="dialog" aria-modal="true" aria-labelledby="rejectTitle">
+            <header class="action-dialog-head">
+              <div>
+                <h3 id="rejectTitle">不通过原因</h3>
+                <p>选择一个主要原因，便于后续复盘和人才池维护。</p>
+              </div>
+              <button class="action-close" type="button" data-action-close aria-label="关闭不通过原因">×</button>
+            </header>
+            <div class="reason-grid">
+              <label><input type="radio" name="rejectReason" checked /> <span>岗位方向不匹配</span></label>
+              <label><input type="radio" name="rejectReason" /> <span>薪资期望不匹配</span></label>
+              <label><input type="radio" name="rejectReason" /> <span>经验深度不足</span></label>
+              <label><input type="radio" name="rejectReason" /> <span>候选人暂无意向</span></label>
+              <label><input type="radio" name="rejectReason" /> <span>地点/到岗时间不匹配</span></label>
+              <label><input type="radio" name="rejectReason" /> <span>其他原因</span></label>
+            </div>
+            <textarea class="action-textarea" placeholder="补充说明，可填写关键沟通结论"></textarea>
+            <div class="action-foot">
+              <button type="button" data-action-close>取消</button>
+              <button class="danger-submit" type="button" data-action-submit="reject">提交不通过</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-modal" id="pendingModal" aria-hidden="true">
+          <div class="action-dialog" role="dialog" aria-modal="true" aria-labelledby="pendingTitle">
+            <header class="action-dialog-head">
+              <div>
+                <h3 id="pendingTitle">待定备注</h3>
+                <p>记录候选人当前顾虑和下次跟进依据。</p>
+              </div>
+              <button class="action-close" type="button" data-action-close aria-label="关闭待定备注">×</button>
+            </header>
+            <div class="follow-row">
+              <button class="active" type="button">明天跟进</button>
+              <button type="button">3天后跟进</button>
+              <button type="button">选择日期</button>
+            </div>
+            <textarea class="action-textarea large" placeholder="例如：候选人需要确认公积金比例和一面时间，建议明天上午再次联系。"></textarea>
+            <div class="action-foot">
+              <button type="button" data-action-close>取消</button>
+              <button class="warning-submit" type="button" data-action-submit="pending">保存待定</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-modal" id="detailModal" aria-hidden="true">
+          <div class="detail-dialog" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+            <button class="detail-close" type="button" aria-label="关闭详情">×</button>
+            <article class="detail-content active" data-detail-content="resume">
+              <p class="eyebrow">Candidate Detail</p>
+              <h3 id="detailTitle">候选人简历详情</h3>
+              <div class="detail-grid">
+                <div>
+                  <span>核心技能</span>
+                  <p>Spring Cloud、K8s、Redis、分布式架构，高并发服务治理经验较完整。</p>
+                </div>
+                <div>
+                  <span>工作经历</span>
+                  <p>阿里巴巴 2 年，字节跳动 3 年，主导中台服务拆分、稳定性改造和平台化治理。</p>
+                </div>
+                <div>
+                  <span>教育背景</span>
+                  <p>同济大学 · 计算机本科。</p>
+                </div>
+                <div>
+                  <span>AI 判断</span>
+                  <p>技术栈与岗位贴合，建议重点确认架构深度、离职动机、薪资期望和到岗节奏。</p>
+                </div>
+                <div>
+                  <span>当前意向</span>
+                  <p>对岗位有兴趣，明确关注技术深度、团队稳定性、公积金比例和后续面试节奏。</p>
+                </div>
+                <div>
+                  <span>沟通风险</span>
+                  <p>若岗位被理解为偏维护，候选人意愿可能下降；建议先强调平台化建设和服务拆分空间。</p>
+                </div>
+              </div>
+            </article>
+            <article class="detail-content" data-detail-content="job">
+              <p class="eyebrow">Job Detail</p>
+              <h3>工单/岗位详情</h3>
+              <div class="detail-grid">
+                <div>
+                  <span>岗位信息</span>
+                  <p>Java 架构方向，技术中心系统架构组，负责核心交易链路与中台基础设施。</p>
+                </div>
+                <div>
+                  <span>薪资福利</span>
+                  <p>30-50K · 14 薪，技术中心按 12% 全额缴纳公积金，核心岗位可按反馈申请上浮。</p>
+                </div>
+                <div>
+                  <span>岗位亮点</span>
+                  <p>中台建设、稳定性优化、服务拆分、平台化设计。</p>
+                </div>
+                <div>
+                  <span>流转规则</span>
+                  <p>意愿确认后进入 SSC 自动调配，优先分给当前待处理量最低成员。</p>
+                </div>
+                <div>
+                  <span>面试节奏</span>
+                  <p>建议优先约今天 19:00 或明天 10:30 的技术一面，避免候选人热度衰减。</p>
+                </div>
+                <div>
+                  <span>外呼提示</span>
+                  <p>先确认候选人当前看机会节奏，再围绕架构空间、公积金比例和薪资结构做集中回应。</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section details reveal" id="details">
+        <div class="section-heading">
+          <p class="eyebrow">Module Definition</p>
+          <h2>模块与业务边界</h2>
+          <p>把任务筛选、资料阅读、顶部操作和辅助问答拆清楚，让每个区域只承担一个主职责。</p>
+        </div>
+
+        <div class="spec-grid">
+          <article class="spec-card expanded">
+            <button class="spec-toggle" type="button" aria-expanded="true">
+              <span>资料支持区</span>
+              <em>展开</em>
+            </button>
+            <div class="spec-body">
+              <p>主区保留简历和岗位摘要，右上角支持放大查看详情；参考话术默认展示，并融合本次沟通重点。</p>
+            </div>
+          </article>
+          <article class="spec-card expanded">
+            <button class="spec-toggle" type="button" aria-expanded="true">
+              <span>顶部操作栏</span>
+              <em>展开</em>
+            </button>
+            <div class="spec-body">
+              <p>候选人顶部栏承载当前状态、结果操作和通话录音入口，减少主区纵向占用。</p>
+            </div>
+          </article>
+          <article class="spec-card expanded">
+            <button class="spec-toggle" type="button" aria-expanded="true">
+              <span>通话录音</span>
+              <em>展开</em>
+            </button>
+            <div class="spec-body">
+              <p>顶部通话录音入口展示记录数量，点击后在抽屉内查看上传记录、时长和回听播放条，并可继续上传。</p>
+            </div>
+          </article>
+          <article class="spec-card expanded">
+            <button class="spec-toggle" type="button" aria-expanded="true">
+              <span>右侧沟通助手</span>
+              <em>展开</em>
+            </button>
+            <div class="spec-body">
+              <p>定位为可收起的辅助工具，用于电话中或电话前快速问答，不长期占用核心作业区宽度。</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="state-system">
+          <h3>候选人状态建议</h3>
+          <div class="state-row">
+            <span><em class="dot gray"></em>未沟通</span>
+            <span><em class="dot yellow"></em>待沟通</span>
+            <span><em class="dot orange"></em>待定</span>
+            <span><em class="dot green"></em>通过</span>
+            <span><em class="dot red"></em>不通过</span>
+            <span><em class="dot slate"></em>未接</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="system-toast" id="systemToast" role="status" aria-live="polite"></div>
+
+    <footer class="footer">
+      <span>方案版本 V1.0</span>
+      <span>外呼作业支持台 · 信息准备 / 沟通辅助 / 结果操作 / 质检留痕</span>
+    </footer>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
